@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Coût des Études · France 2027 · by Davith</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ── MASTHEAD ──────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="masthead-stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+
+  <div class="masthead-meta">
+    <div class="edition">
+      <span>No. 07 · Édition Internationale</span>
+      <span>Planning for 2027 · By Davith</span>
+    </div>
+    <div>Non-EU Students · All Costs Included</div>
+  </div>
+
+  <div class="masthead-hero">
+    <div>
+      <div class="mag-title">
+        <span class="big-euro">€</span>
+        <div class="mag-title-text">
+          <span class="rouge">Le</span> Coût<br>
+          <span class="or">D'Étudier</span><br>
+          en France
+        </div>
+      </div>
+      <div class="mag-deck">
+        <p class="pull-quote">Everything a student from outside the EU needs to know before stepping foot in Paris — from tuition to café au lait.</p>
+        <div class="subline">
+          <span>Tuition ·</span>
+          <span>Housing ·</span>
+          <span>Food ·</span>
+          <span>Life ·</span>
+          <span style="color:rgba(255,255,255,0.3)">All covered.</span>
+        </div>
+      </div>
+    </div>
+    <div class="masthead-stat">
+      <div class="stat-range">€12k – €35k</div>
+      <div class="stat-label">estimated annual cost range<br>depending on city & school type</div>
+    </div>
+  </div>
+
+  <!-- Scenario Tabs -->
+  <div class="scenario-bar">
+    <div class="scenario-tab active" onclick="setScenario(0)" id="tab-0">
+      <div class="tab-num">Scenario 01</div>
+      <div class="tab-name">Budget Student</div>
+      <div class="tab-total" id="tt-0">—</div>
+      <div class="tab-desc">Provincial · CROUS · Public Licence · 2027</div>
+    </div>
+    <div class="scenario-tab" onclick="setScenario(1)" id="tab-1">
+      <div class="tab-num">Scenario 02</div>
+      <div class="tab-name">Mid-Range</div>
+      <div class="tab-total" id="tt-1">—</div>
+      <div class="tab-desc">Provincial · Private flat · Public Master · 2027</div>
+    </div>
+    <div class="scenario-tab" onclick="setScenario(2)" id="tab-2">
+      <div class="tab-num">Scenario 03</div>
+      <div class="tab-name">Paris Life</div>
+      <div class="tab-total" id="tt-2">—</div>
+      <div class="tab-desc">Paris · Studio · Public Master · 2027</div>
+    </div>
+    <div class="scenario-tab" onclick="setScenario(3)" id="tab-3">
+      <div class="tab-num">Scenario 04</div>
+      <div class="tab-name">Grande École</div>
+      <div class="tab-total" id="tt-3">—</div>
+      <div class="tab-desc">Paris · Studio · Top Private School · 2027</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── PAGE CONTENT ──────────────────────────────────────────── -->
+<div class="page-content">
+  <div class="editorial-grid">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="col-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-kicker">At a glance</div>
+        <div class="stat-block">
+          <div class="stat-block-num">€103</div>
+          <div class="stat-block-label">CVEC — mandatory student life fee, every student pays it annually</div>
+        </div>
+        <div class="stat-block" style="background:var(--rouge)">
+          <div class="stat-block-num">€3.30</div>
+          <div class="stat-block-label">Price of a full meal at a CROUS university restaurant — the best deal in France</div>
+        </div>
+        <div class="stat-block" style="background:var(--bleu)">
+          <div class="stat-block-num">Free</div>
+          <div class="stat-block-label">French Social Security for students under 29 — health coverage from day one</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-kicker">Conseils · Tips</div>
+        <div class="tip-card">
+          <div class="tip-card-top">
+            <span class="tip-card-num">01</span>
+          </div>
+          <div class="tip-card-title">Apply for CAF</div>
+          <div class="tip-card-body">Housing aid that cuts your rent by <strong>€80–€250/month</strong>. Apply at caf.fr the moment you have a lease.</div>
+          <div class="tip-card-tag">caf.fr</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-top">
+            <span class="tip-card-num">02</span>
+          </div>
+          <div class="tip-card-title">CROUS Canteen</div>
+          <div class="tip-card-body">Full hot meals for just <strong>€3.30</strong> — the best deal in France. Available at every campus with your student card.</div>
+          <div class="tip-card-tag">izly.fr</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-top">
+            <span class="tip-card-num">03</span>
+          </div>
+          <div class="tip-card-title">SNCF Youth Card</div>
+          <div class="tip-card-body"><strong>30–60% off</strong> all train travel for under-27s. Essential for weekend trips around France.</div>
+          <div class="tip-card-tag">sncf-connect.com</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-top">
+            <span class="tip-card-num">04</span>
+          </div>
+          <div class="tip-card-title">Free Museums Under 26</div>
+          <div class="tip-card-body">The Louvre, Musée d'Orsay, Versailles — all <strong>free</strong> across France and the EU for under-26s.</div>
+          <div class="tip-card-tag">culture.gouv.fr</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-top">
+            <span class="tip-card-num">05</span>
+          </div>
+          <div class="tip-card-title">Eiffel Scholarship</div>
+          <div class="tip-card-body">French gov scholarship for top international students. Check eligibility <strong>before</strong> you apply to universities.</div>
+          <div class="tip-card-tag">campusfrance.org</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER COLUMN -->
+    <main class="col-center">
+      <div class="section-head">
+        <h2>Detailed Cost Breakdown</h2>
+        <div class="view-toggle">
+          <button class="active" id="btn-annual" onclick="setView('annual')">Annual</button>
+          <button id="btn-monthly" onclick="setView('monthly')">Monthly</button>
+        </div>
+      </div>
+
+      <div id="cost-table"></div>
+
+      <div class="grand-total-row">
+        <div class="gt-label">
+          Total Estimated Cost
+          <span class="gt-scenario" id="gt-name">Budget Student</span>
+        </div>
+        <div class="gt-amount-wrap">
+          <div class="gt-annual" id="gt-annual">€0</div>
+          <div class="gt-monthly" id="gt-monthly">≈ €0 per month</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="col-right">
+      <div class="chart-kicker">Where the money goes</div>
+
+      <div class="bar-chart" id="bar-chart"></div>
+
+      <hr class="editorial-rule">
+
+      <div class="chart-kicker">Distribution</div>
+      <div class="donut-wrap">
+        <canvas id="donutChart"></canvas>
+        <div class="donut-center">
+          <div class="donut-center-num" id="donut-center">€0k</div>
+          <span class="donut-center-lbl">per year</span>
+        </div>
+      </div>
+      <div id="donut-legend" class="donut-legend"></div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ── FOOTER ───────────────────────────────────────────────── -->
+<footer class="page-footer">
+  <div class="footer-inner">
+
+    <!-- Col 1: Disclaimer -->
+    <div class="footer-col">
+      <div class="footer-col-kicker">Disclaimer</div>
+      <p class="footer-disclaimer">Figures are estimates for students planning to study in France in 2027. Costs vary by city, lifestyle, and institution. Always verify tuition fees with Campus France and your university directly.</p>
+    </div>
+
+    <div class="footer-divider-line"></div>
+
+    <!-- Col 2: Edition -->
+    <div class="footer-col">
+      <div class="footer-col-kicker">Edition</div>
+      <div class="footer-flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+      <div class="footer-edition-line">Le Coût des Études</div>
+      <div class="footer-edition-sub">Planning for 2027<br>Édition Internationale · No. 07</div>
+      <div class="footer-credit">✦ Credit by Davith</div>
+    </div>
+
+    <div class="footer-divider-line"></div>
+
+    <!-- Col 3: Useful links -->
+    <div class="footer-col">
+      <div class="footer-col-kicker">Useful Links</div>
+      <div class="footer-links">
+        <span class="footer-link-item">campusfrance.org</span>
+        <span class="footer-link-item">caf.fr</span>
+        <span class="footer-link-item">izly.fr</span>
+        <span class="footer-link-item">sncf-connect.com</span>
+        <span class="footer-link-item">etudiant.gouv.fr</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<footer class="copyright-bar">
+  <span class="copyright-text">© <span id="copy-year"></span> SkipidiDev. All rights reserved.</span>
+  <span class="copyright-divider">·</span>
+  <span class="copyright-sub">Le Coût des Études · France 2027</span>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
